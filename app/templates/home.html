@@ -1,0 +1,106 @@
+{%extends 'base.html'%}
+{% load static %}
+{%block content%}
+     <!-- header design -->
+  <section class="home" id="home">
+    <div class="home-content">
+      <h3>Hello, It's Me</h3>
+      <h1>Beerelli Saisri</h1>
+      <h3>And I'm a <span>Fullstack Developer</span></h3>
+      <p>Builds seamless front-end and back-end web applications using <br>diverse technologies. <br><br></p>
+        <div class="social-media">
+          <a href="#"><i class="bx bxl-facebook" ></i></a>
+          <a href="#"><i class="bx bxl-twitter" ></i></a>
+          <a href="#"><i class="bx bxl-instagram-alt" ></i></a>
+          <a href="https://www.linkedin.com//in/saisri-beerelli-7821882a0"><i class="bx bxl-linkedin" ></i></a>
+        </div>
+        <a href="{% url 'download_cv' %}" class="btn">Download CV</a>
+    </div>
+    <div class="home-img">
+      <img src="{% static 'images/photo.jpg' %}" alt="" height="400px" width="400px">
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="about-img">
+      <img src="{% static 'images/photo.jpg' %}" alt="" height="400px" width="400px">
+    </div>
+    <div class="about-content">
+      <h2 class="heading">About <span>Me</span></h2>
+      <h3>Fullstack Developer</h3>
+      <p>A Fullstack Developer designs and builds both front-end and back-end web applications, ensuring seamless <br>integration and optimal performance. They work with multiple programming languages,<br> frameworks, and databases to deliver scalable and user-friendly solutions.</p>
+      <a href="#" class="btn">Read More</a>
+    </div>
+  </section>
+  <section>
+    <section class="skill" id="skill">
+       <h2 class="heading">My <span>Skills</span></h2>
+      <p>Here i can work and understanding with my <br><br> processed skill is:</p>
+      <div class="skills-container">
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><p>HTML</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><p>CSS</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><p>JavaScript</p></div>
+        <div class="skill-card"><img src="https://img.icons8.com/ios-filled/50/ffffff/sql.png" alt="SQL"><p>SQL</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><p>MySQL</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><p>Python</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django"><p>Django</p></div>
+        <div class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap"><p>Bootstrap</p></div>
+      </div>
+    </section>
+    <!-- service section -->
+    <section class="services" id="services">
+      <h2 class="heading">Our <span>Services</span></h2>
+      <div class="services-container">
+        <div class="services-box">
+          <i class='bx bx-code-alt'></i>
+          <h3>Web Development</h3>
+          <p>I build responsive and interactive web interfaces with HTML, CSS, and JavaScript, focusing on smooth user experience and pixel-perfect layouts.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="services-box">
+          <i class='bx bx-cog'></i>
+          <h3>Backend Development</h3>
+          <p>Using Python and Django, I develop secure, scalable, and efficient backend systems that handle logic, data, and APIs seamlessly.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+
+        <div class="services-box">
+          <i class='bx bx-server'></i>
+          <h3>Database Management</h3>
+          <p>Design, optimize, and maintain secure databases using SQL and Django ORM to ensure efficient data storage, retrieval, and management.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+    </section>
+    <!-- contact section -->
+    <section class="contact" id="contact">
+      <h2 class="heading">Contact <span>Me!</span></h2>
+      <!-- {% if messages %}
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    {% endif %} -->
+
+        <form action="{% url 'send_message' %}" method="post">
+          {% csrf_token %}
+          <div class="input-box">
+            <input type="text" placeholder="Full Name" name="name">
+            <input type="email" placeholder="Email Address" name="email">
+          </div>
+          <div class="input-box">
+            <input type="number" placeholder="Mobile Number" name="number">
+            <input type="text" placeholder="Email Subject" name="subject">
+          </div>
+          <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+          <input type="submit" value="Send Messaage" class="btn" name="message">
+        </form>
+    </section>
+    <footer class="footer">
+      <div class="footer-text">
+        <p>Copyright &copy; 2023 by Codehal | All Rights Reserved.</p>
+      </div>
+      <div class="footer-iconTop">
+        <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+      </div>
+    </footer>
+{%endblock content%}
